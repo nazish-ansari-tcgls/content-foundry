@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sirius.ai Content Foundry</title>
+    <link rel="stylesheet" href="styles.css?v=43" />
+  </head>
+  <body data-view="home">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="nav-spacer"></div>
+        <button class="nav-item active" aria-label="Home" data-view-target="home">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.8 12 3l9 7.8" />
+            <path d="M5.5 9.5V21h13V9.5" />
+            <path d="M9.2 21v-6h5.6v6" />
+          </svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" aria-label="Stacks" data-view-target="dashboard">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 3 8 4.4-8 4.4-8-4.4L12 3Z" />
+            <path d="m4 12 8 4.4 8-4.4" />
+            <path d="m4 16.5 8 4.5 8-4.5" />
+          </svg>
+          <span>Stacks</span>
+        </button>
+        <button class="nav-item" aria-label="Gallery" data-view-target="gallery">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="5" width="16" height="14" rx="2.4" />
+            <path d="M7.2 16.8 10.6 13l2.2 2.2 2.3-3 2.8 4.6" />
+            <path d="M8.4 9.2h.01" />
+          </svg>
+          <span>Gallery</span>
+        </button>
+        <button class="nav-item" aria-label="Insights" data-view-target="insights">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19V5" />
+            <path d="M4 19h17" />
+            <path d="M8 16v-5" />
+            <path d="M12.5 16V8" />
+            <path d="M17 16v-3" />
+            <path d="m8 8 4.5-3 4.5 5 3-4" />
+          </svg>
+          <span>Insights</span>
+        </button>
+        <button class="nav-item" aria-label="Setting" data-view-target="settings">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z" />
+            <path d="m19.4 15.2 1.2 2.1-2.2 2.2-2.1-1.2a8.2 8.2 0 0 1-2.2.9l-.7 2.3h-2.9l-.7-2.3a8.2 8.2 0 0 1-2.2-.9l-2.1 1.2-2.2-2.2 1.2-2.1a8.2 8.2 0 0 1-.9-2.2l-2.3-.7V9.4l2.3-.7a8.2 8.2 0 0 1 .9-2.2L3.4 4.4l2.2-2.2 2.1 1.2a8.2 8.2 0 0 1 2.2-.9l.7-2.3h2.9l.7 2.3a8.2 8.2 0 0 1 2.2.9l2.1-1.2 2.2 2.2-1.2 2.1c.4.7.7 1.4.9 2.2l2.3.7v2.9l-2.3.7a8.2 8.2 0 0 1-1 2.2Z" />
+          </svg>
+          <span>Setting</span>
+        </button>
+        <button class="nav-item" aria-label="Help" data-view-target="help">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+            <path d="M9.7 9a2.4 2.4 0 0 1 4.6.9c0 1.8-2.3 2-2.3 4" />
+            <path d="M12 17.5h.01" />
+          </svg>
+          <span>Help</span>
+        </button>
+      </aside>
+
+      <header class="topbar">
+        <div class="brand logo-brand" aria-label="sirius.ai">
+          <img class="brand-logo brand-logo-light" src="assets/sirrus-logo-light.png?v=2" alt="sirius.ai" />
+          <img class="brand-logo brand-logo-dark" src="assets/sirrus-logo-dark.png?v=2" alt="sirius.ai" />
+        </div>
+        <div class="top-actions">
+          <button class="notify-button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 15.5V11a6 6 0 1 0-12 0v4.5L4.5 18h15L18 15.5Z" />
+              <path d="M10 20h4" />
+            </svg>
+            <span></span>
+          </button>
+          <button class="profile-card" aria-label="User profile">
+            <span class="avatar"></span>
+            <span>
+              <strong>Admin</strong>
+            </span>
+            <span class="chevron-down"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <div class="workspace-head">
+          <div class="title-wrap">
+            <button class="round-back hidden" id="backButton" aria-label="Back">
+              <span class="chevron-left"></span>
+            </button>
+            <div>
+              <h1>Content Foundry</h1>
+            </div>
+          </div>
+          <button class="project-switcher" aria-label="Current project">
+            <span class="mini-logo"></span>
+            <span>
+              <strong>Ekaanta</strong>
+            </span>
+            <span class="chevron-down"></span>
+          </button>
+        </div>
+
+        <section class="view home-view active" id="homeView">
+          <div class="home-bg" aria-hidden="true">
+            <span class="home-skyline tower-left"></span>
+            <span class="home-skyline tower-right"></span>
+            <span class="home-lightbeam beam-one"></span>
+            <span class="home-lightbeam beam-two"></span>
+            <span class="home-gridline"></span>
+          </div>
+
+          <section class="home-hero">
+            <div class="home-copy">
+              <p class="ai-pill"><span>✣</span> AI Creative Intelligence</p>
+              <h1>Transform<br /><em>Real Estate Vision</em><br />Into Cinematic<br />Brand Experiences<span>.</span></h1>
+              <p>The AI workspace that understands your project DNA and generates immersive campaigns, stunning visuals, brochures, videos, and experiences that drive real impact.</p>
+              <div class="home-actions">
+                <button class="primary-action" id="homeStartCreating">Start Creating <span class="arrow-right"></span></button>
+                <button class="outline-action" id="homeExploreCampaigns">Explore Campaigns</button>
+                <button class="outline-action watch-action" id="homeWatchDemo"><span class="play-triangle"></span> Watch AI Demo</button>
+              </div>
+              <div class="trusted-row">
+                <small>Trusted by leading developers</small>
+                <div>
+                  <strong>EMAAR</strong>
+                  <strong>LODHA</strong>
+                  <strong>DLF</strong>
+                  <strong>Godrej</strong>
+                  <strong>SOBHA</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="home-command" aria-label="Content Foundry AI campaign preview">
+              <div class="ai-status"><span>✣</span> AI is generating your launch campaign...</div>
+              <div class="metric-row">
+                <article><span>Brand Consistency</span><strong>98%</strong><i></i></article>
+                <article><span>Creatives Generated</span><strong>142</strong><i></i></article>
+                <article><span>Campaigns Live</span><strong>07</strong><i></i></article>
+                <article><span>AI Alignment Score</span><strong>96%</strong><i></i></article>
+              </div>
+
+              <div class="project-dna-card">
+                <small>Project DNA</small>
+                <strong>Elite Homes</strong>
+                <div class="dna-tags"><span>Luxury</span><span>Modern</span><span>Premium</span><span>Lifestyle</span><span>Urban</span><span>Nature Connected</span></div>
+                <div class="mini-building"></div>
+              </div>
+
+              <div class="ai-moodboard">
+                <header>AI Moodboard</header>
+                <div class="mood-reference" aria-label="AI moodboard preview"></div>
+                <footer><span>✺</span> Generating... <i></i></footer>
+              </div>
+
+              <article class="campaign-card campaign-visual"><small>Campaign Visual</small><strong>ELITE<br />HOMES</strong><span></span></article>
+              <article class="campaign-card video-story"><small>Video Storyboard</small><button aria-label="Play video"><span class="play-triangle"></span></button><span>00:15</span></article>
+              <article class="campaign-card brochure-cover"><small>Brochure Cover</small><strong>THE<br />HEIGHT<br />OF<br />LUXURY</strong></article>
+              <div class="format-ready">✓ 5 Formats Ready <small>Brochure, Reel, Social, Web, OOH</small></div>
+            </div>
+          </section>
+
+          <section class="home-feature-row" aria-label="Content Foundry features">
+            <article>
+              <span class="feature-thumb moodboard-thumb"></span>
+              <div><strong>AI Moodboards</strong><p>Generate aesthetic directions that match your project DNA.</p></div>
+              <b>→</b>
+            </article>
+            <article>
+              <span class="feature-thumb engine-thumb"></span>
+              <div><strong>Campaign Engine</strong><p>Create multi-channel campaigns in minutes.</p></div>
+              <b>→</b>
+            </article>
+            <article>
+              <span class="feature-thumb render-thumb"></span>
+              <div><strong>Cinematic Renders</strong><p>Produce stunning, photoreal visuals that sell the vision.</p></div>
+              <b>→</b>
+            </article>
+            <article>
+              <span class="feature-thumb video-thumb"></span>
+              <div><strong>Video &amp; Reels</strong><p>AI-powered storytelling that engages and converts.</p></div>
+              <b>→</b>
+            </article>
+            <article>
+              <span class="feature-thumb smart-thumb"></span>
+              <div><strong>Smart Adaptation</strong><p>Automatically adapt creatives across platforms and formats.</p></div>
+              <b>→</b>
+            </article>
+          </section>
+
+          <section class="campaign-flow" aria-label="From project DNA to market-ready campaigns">
+            <p>From project DNA to market-ready campaigns</p>
+            <div class="flow-steps">
+              <article><span>◉</span><strong>Project DNA<br />Input</strong></article>
+              <article><span>⌘</span><strong>AI Strategy<br />Intelligence</strong></article>
+              <article><span>▦</span><strong>Moodboard<br />Generation</strong></article>
+              <article><span>✦</span><strong>Creative<br />Production</strong></article>
+              <article><span>▱</span><strong>Multi-format<br />Adaptation</strong></article>
+              <article><span>⌁</span><strong>Launch<br />&amp; Impact</strong></article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="dashboardView">
+          <section class="foundry-hero" aria-label="Content foundry command center">
+            <div class="hero-copy">
+              <p class="eyebrow">Sirrus intelligence layer</p>
+              <h2>AI Content Command</h2>
+              <p>Plan, generate, review, and reuse real estate marketing assets for every buyer journey stage.</p>
+              <!-- <div class="hero-actions">
+                <button class="primary-action" id="heroStartSetup">Complete DNA</button>
+                <button class="outline-action">Review Queue</button>
+              </div> -->
+            </div>
+            <div class="hero-console" aria-label="Creative pipeline status">
+              <div class="console-orbit"></div>
+              <div class="console-card main">
+                <span>Lead Engagement</span>
+                <strong>5×</strong>
+                <small>Marketing ROI target</small>
+              </div>
+              <div class="console-card top">
+                <span>Response</span>
+                <strong>&lt;60s</strong>
+              </div>
+              <div class="console-card bottom">
+                <span>Brand Match</span>
+                <strong>82%</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- <section class="overview-grid" aria-label="Content foundry overview">
+            <article>
+              <span>Ready assets</span>
+              <strong>12</strong>
+              <small>Across digital creatives</small>
+            </article>
+            <article>
+              <span>Drafts</span>
+              <strong>04</strong>
+              <small>Awaiting brand review</small>
+            </article>
+            <article>
+              <span>Brand health</span>
+              <strong>82%</strong>
+              <small>Consistency score</small>
+            </article>
+          </section> -->
+
+          <div class="progress-card">
+            <div class="dna-icon"></div>
+            <div class="progress-main">
+              <div class="progress-row">
+                <div>
+                  <p class="eyebrow">Project setup</p>
+                  <h2>Project DNA and Details</h2>
+                </div>
+                <span class="score" id="scoreText">0<span>/100</span></span>
+              </div>
+              <div class="progress-track"><span id="progressFill"></span></div>
+              <div class="dna-badges" aria-label="Project readiness signals">
+                <span>Brand lock</span>
+                <span>AI ready</span>
+                <span>Creative memory</span>
+              </div>
+            </div>
+            <button class="primary-action" id="startSetup">Let’s go</button>
+          </div>
+
+          <div class="module-tabs" role="tablist" aria-label="Content type">
+            <button class="module-tab active" data-content-type="creatives"><span class="tab-icon creative"></span> Creatives</button>
+            <button class="module-tab" data-content-type="brochure"><span class="tab-icon brochure"></span> Brochure</button>
+            <button class="module-tab" data-content-type="video"><span class="tab-icon video"></span> Video</button>
+            <button class="module-tab wide" data-content-type="immersive"><span class="tab-icon immersive"></span> Immersive experience</button>
+            <button class="module-tab" data-content-type="tour"><span class="tab-icon tour"></span> Virtual Tour</button>
+          </div>
+
+          <section class="library-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Creative library</p>
+                <h2>Digital Creatives</h2>
+              </div>
+              <div class="panel-tools">
+                <button class="primary-action compact" id="createNew">Create New</button>
+              </div>
+            </div>
+            <div class="category-row" aria-label="Creative categories">
+              <button class="category active">Awareness</button>
+              <button class="category">Location</button>
+              <button class="category">Testimonials</button>
+              <button class="category">Lead Gen</button>
+              <button class="category">Amenities &amp; Lifestyle</button>
+              <button class="category">Festive &amp; Seasonal</button>
+              <button class="category">Offers &amp; Promotions</button>
+              <button class="category">Brand Corp. Comms</button>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+              <div class="empty-box">
+                <div class="swirl"></div>
+                <div class="box-face"></div>
+              </div>
+              <h3>Your Creative Library is Empty</h3>
+              <p>Start creating marketing creatives for your project.<br />Choose a category above to generate designs instantly.</p>
+              <div class="quick-actions" aria-label="Quick creative starters">
+                <button>AI Brief</button>
+                <button>Template Picks</button>
+                <button>Brand Safe</button>
+              </div>
+              <button class="primary-action narrow" id="emptyGo">Let’s go</button>
+            </div>
+
+            <div class="creative-grid hidden" id="creativeGrid">
+              <article class="creative-card text-poster" data-title="Real Estate Awareness Poster" tabindex="0">
+                <button class="edit-badge" aria-label="Edit creative"><span class="pen"></span></button>
+                <small>Liceria &amp; Co.</small>
+                <h3>REAL<br />ESTATE</h3>
+                <p>Whether you’re buying, selling, or renting. You deserve expert service and peace of mind.</p>
+                <ul>
+                  <li>3 Bedrooms</li>
+                  <li>2 Bathrooms</li>
+                  <li>Spacious Kitchen</li>
+                  <li>Dining Area</li>
+                  <li>2-Car Garage</li>
+                  <li>Private Garden</li>
+                  <li>Private Pool</li>
+                </ul>
+                <div class="house-model"></div>
+                <strong class="visit">VISIT US!</strong>
+                <span class="handle">@reallygreatsite</span>
+              </article>
+              <article class="creative-card location-card" data-title="Strategic Location Creative" tabindex="0">
+                <button class="edit-badge" aria-label="Edit creative"><span class="pen"></span></button>
+                <small>a property project by<br />Rimberio Government</small>
+                <h3>EXPERIENCE THE BENEFITS OF THE<br /><b>STRATEGIC<br />LOCATION</b></h3>
+                <div class="map-pin"></div>
+                <div class="city-skyline"></div>
+                <div class="distance-row"><span>3 minutes<br />to market</span><span>2 MM<br />alarm road</span><span>4 minutes<br />covarly ground</span><span>7 minutes<br />to station</span></div>
+                <strong>ORDER NOW</strong>
+                <p>www.reallygreatsite.com</p>
+              </article>
+              <article class="creative-card dream-card" data-title="Dream Home Booking Creative" tabindex="0">
+                <button class="edit-badge" aria-label="Edit creative"><span class="pen"></span></button>
+                <div class="sky"></div>
+                <h3>HAVE YOUR<br />OWN HOUSE?</h3>
+                <em>It’s My Dream!</em>
+                <div class="villa"></div>
+                <div class="thumb-strip">
+                  <span>LIVING ROOM</span><span>BED ROOM</span><span>DINING ROOM</span>
+                </div>
+                <strong>BOOK NOW</strong>
+              </article>
+              <article class="creative-card elite-card" data-title="Elite Homes Launch Creative" tabindex="0">
+                <button class="edit-badge" aria-label="Edit creative"><span class="pen"></span></button>
+                <small>WARDIERE</small>
+                <h3>ELITE HOMES</h3>
+                <div class="tower"></div>
+                <aside>
+                  <b>Price:<br /><span>1.75Cr*</span></b>
+                  <p>Amenities:<br />3 BHK<br />Bathroom<br />Kitchen<br />Balcony</p>
+                </aside>
+                <div class="amenities"><span>24/7 security</span><span>Play Area</span><span>Swimming pool</span><span>Running Water</span></div>
+                <button>Book Now</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="history-panel">
+            <div>
+              <p class="eyebrow">Recently used</p>
+              <h2>Digital Creatives History</h2>
+            </div>
+            <button class="outline-action"><span class="clock"></span> Used Creatives</button>
+          </section>
+        </section>
+
+        <section class="view" id="setupView">
+          <div class="setup-card">
+            <div class="hero-band">
+              <div class="dna-tile"></div>
+              <h2>Let’s set up your project.</h2>
+              <p>Share key details once, and our AI will create consistent, high-quality real estate creatives every time.</p>
+              <div class="details-form">
+                <h3>Enter Project Details</h3>
+                <div class="form-row">
+                  <label>
+                    <span>Enter Project Name <b>*</b></span>
+                    <input id="projectName" placeholder="Project Name" />
+                  </label>
+                  <label>
+                    <span>Project Link <b>*</b></span>
+                    <input id="projectLink" value="https://www.ecovista.in/" />
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button class="outline-action large" id="cancelSetup">Cancel</button>
+                  <button class="primary-action muted-action" id="fetchButton">Fetch</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="detailsView">
+          <div class="review-shell">
+            <section class="review-section">
+              <h2>Project Details</h2>
+              <div class="detail-grid top-grid">
+                <article class="info-card small">
+                  <button class="inline-edit" data-modal="rera" aria-label="Edit RERA"><span class="pen"></span></button>
+                  <h3>RERA Number</h3>
+                  <strong>P52000080098</strong>
+                </article>
+                <article class="info-card small qr-card">
+                  <button class="inline-edit" data-modal="qr" aria-label="Edit QR code"><span class="pen"></span></button>
+                  <h3>OR Code</h3>
+                  <div class="qr"></div>
+                </article>
+                <article class="info-card wide">
+                  <button class="inline-edit" data-modal="tagline" aria-label="Edit tagline"><span class="pen"></span></button>
+                  <h3>Tagline</h3>
+                  <strong>AI-Led Customer Experience Platform for Real Estate</strong>
+                </article>
+                <article class="info-card address">
+                  <button class="inline-edit" data-modal="address" aria-label="Edit address"><span class="pen"></span></button>
+                  <h3>Address</h3>
+                  <strong class="pin">Eco Vista , Baner, Panvel</strong>
+                  <hr />
+                  <span>Phone Number</span>
+                  <strong>+91 82 8962 8738</strong>
+                  <hr />
+                  <span>Social Media Links</span>
+                  <div class="socials"><b>◎</b><b>in</b></div>
+                </article>
+                <article class="info-card brief">
+                  <button class="inline-edit" data-modal="brief" aria-label="Edit project brief"><span class="pen"></span></button>
+                  <h3>Project Brief</h3>
+                  <p><strong>Lorem ipsum-</strong> dolor sit amet, consectetur adipiscing elit.</p>
+                  <p><strong>Aenean lacinia-</strong> rhoncus tempor. Nunc mauris tortor, venenatis nec accumsan quis, feugiat vel libero.</p>
+                  <p>Proin malesuada scelerisque massa, eu euismod risus placerat in. Donec semper, dui ac aliquet varius, magna diam vulputate elit, ut vestibulum lectus nunc vel nisi. Vivamus et lacus in nisi suscipit iaculis non sit amet magna.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="review-section">
+              <h2>Brand Creatives Details</h2>
+              <div class="detail-grid brand-grid">
+                <article class="info-card logo-card">
+                  <button class="inline-edit" data-modal="logo" aria-label="Edit logo"><span class="pen"></span></button>
+                  <h3>Logo</h3>
+                  <div class="brand-logo-large"><span></span><strong>Eco vista</strong></div>
+                </article>
+                <article class="info-card font-card">
+                  <button class="inline-edit" data-modal="font" aria-label="Edit font"><span class="pen"></span></button>
+                  <h3>Brand Font</h3>
+                  <div class="font-pills">
+                    <div><small>Primary</small><b>Ag</b><strong>Outfit</strong></div>
+                    <div><small>Secondary</small><b>Ag</b><strong>Helvetica Neue</strong></div>
+                  </div>
+                </article>
+                <article class="info-card">
+                  <button class="inline-edit" data-modal="values" aria-label="Edit values"><span class="pen"></span></button>
+                  <h3>Brand Values</h3>
+                  <div class="chips"><span>Efficiency</span><span>Customer Satisfaction</span><span>Scalability</span><span>Security</span><span>Innovation</span></div>
+                </article>
+                <article class="info-card color-card">
+                  <button class="inline-edit" data-modal="colors" aria-label="Edit colors"><span class="pen"></span></button>
+                  <h3>Project Brand Colors</h3>
+                  <div class="color-groups">
+                    <div><small>Primary</small><span style="--c:#210064"></span><span style="--c:#3e3ba8"></span><span style="--c:#12c3a4"></span></div>
+                    <div><small>Secondary</small><span style="--c:#5732b7"></span><span style="--c:#9b72f4"></span><span style="--c:#7650dc"></span><span style="--c:#e6a64f"></span><span style="--c:#9854c1"></span></div>
+                  </div>
+                </article>
+                <article class="info-card aesthetic-card">
+                  <button class="inline-edit" data-modal="aesthetic" aria-label="Edit aesthetic"><span class="pen"></span></button>
+                  <h3>Brand Aesthetic</h3>
+                  <div class="chips"><span>Minimalist</span><span>Lively</span><span>High-contrast</span><span>Luxury</span><span>Sleek</span></div>
+                </article>
+              </div>
+            </section>
+            <div class="bottom-actions">
+              <button class="outline-action large" id="cancelDetails">Cancel</button>
+              <button class="primary-action" id="saveNext">Save &amp; Next</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view gallery-view" id="galleryView">
+          <header class="gallery-head">
+            <button class="gallery-back" id="galleryBack" aria-label="Back to Content Foundry">
+              <span class="chevron-left"></span>
+            </button>
+            <div>
+              <h1>Project Images</h1>
+              <p>46 images in your gallery</p>
+            </div>
+            <button class="primary-action upload-images" id="uploadImages">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V4" />
+                <path d="m7 9 5-5 5 5" />
+                <path d="M5 16v3h14v-3" />
+              </svg>
+              Upload Images
+            </button>
+          </header>
+
+          <section class="gallery-grid" aria-label="Uploaded project image renders">
+            <article class="gallery-card tall scene-courtyard"><span>Courtyard lounge</span></article>
+            <article class="gallery-card scene-garden"><span>Garden walkway</span></article>
+            <article class="gallery-card scene-arrival"><span>Arrival court</span></article>
+            <article class="gallery-card scene-lawn"><span>Central lawn</span></article>
+            <article class="gallery-card scene-pool"><span>Infinity pool</span></article>
+            <article class="gallery-card scene-play"><span>Play garden</span></article>
+            <article class="gallery-card scene-sports"><span>Sports court</span></article>
+            <article class="gallery-card scene-deck"><span>Outdoor deck</span></article>
+            <article class="gallery-card scene-sunset"><span>Sunset plaza</span></article>
+            <article class="gallery-card scene-club"><span>Clubhouse entry</span></article>
+            <article class="gallery-card scene-terrace"><span>Terrace garden</span></article>
+            <article class="gallery-card scene-night"><span>Night render</span></article>
+          </section>
+        </section>
+
+        <section class="view utility-page insights-page" id="insightsView">
+          <div class="utility-card coming-soon-card">
+            <div class="utility-icon insights-mark"></div>
+            <p class="eyebrow">Insights</p>
+            <h1>Coming Soon</h1>
+            <p>Performance intelligence, creative scoring, and project-level recommendations will appear here.</p>
+          </div>
+        </section>
+
+        <section class="view utility-page settings-page" id="settingsView">
+          <div class="utility-card settings-card">
+            <div>
+              <p class="eyebrow">Settings</p>
+              <h1>App Theme</h1>
+              <p>Choose how the whole Content Foundry workspace should look.</p>
+            </div>
+            <div class="theme-options" role="group" aria-label="App theme">
+              <button class="theme-option active" data-theme-option="light" type="button">
+                <span class="theme-preview light-preview"></span>
+                <strong>Light</strong>
+                <small>Bright workspace with soft cards</small>
+              </button>
+              <button class="theme-option" data-theme-option="dark" type="button">
+                <span class="theme-preview dark-preview"></span>
+                <strong>Dark</strong>
+                <small>Dim workspace for focused review</small>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view utility-page help-page" id="helpView">
+          <div class="utility-card help-card">
+            <div class="utility-icon help-mark"></div>
+            <p class="eyebrow">Help</p>
+            <h1>How can we help?</h1>
+            <p>Find product guidance, upload support, and AI creative workflow help for your project.</p>
+            <div class="help-grid">
+              <article>
+                <strong>Creative setup</strong>
+                <span>Project DNA, categories, and generation flow</span>
+              </article>
+              <article>
+                <strong>Gallery uploads</strong>
+                <span>Managing renders and project image assets</span>
+              </article>
+              <article>
+                <strong>Brand controls</strong>
+                <span>Logos, fonts, colors, and reusable style rules</span>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <div class="upload-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <h2 id="modalTitle">Logo</h2>
+          <button class="close-modal" id="closeModal" aria-label="Close"><span></span></button>
+        </div>
+        <div class="drop-zone">
+          <div class="cloud-icon"></div>
+          <h3>Drag &amp; drop your files here</h3>
+          <p>File Supported: JPG, PNG</p>
+          <small>or</small>
+          <button class="outline-action browse">Browse files</button>
+          <p>Minimum size: 5MB</p>
+        </div>
+        <div class="history">
+          <h3>Logo History</h3>
+          <p>Nov 6, 2025</p>
+          <div class="logo-thumb">
+            <button aria-label="Remove logo">×</button>
+            <span></span>
+            <strong>Eco vista</strong>
+          </div>
+        </div>
+        <button class="primary-action modal-save" id="modalSave">Save</button>
+      </div>
+    </div>
+
+    <div class="creative-drawer-backdrop hidden" id="creativeDrawerBackdrop">
+      <aside class="creative-drawer" role="dialog" aria-modal="true" aria-labelledby="creativeDrawerTitle">
+        <header class="drawer-topline">
+          <button class="drawer-back" id="creativeDrawerClose" aria-label="Close creative editor">
+            <span class="chevron-left"></span>
+          </button>
+          <h2 id="creativeDrawerTitle">Edit Creative</h2>
+        </header>
+
+        <div class="drawer-art-shell">
+          <div class="drawer-artwork placeholder" id="drawerArtwork">
+            <span class="sparkle"></span>
+          </div>
+          <div class="drawer-step-dots" aria-label="Creative variations">
+            <span class="active"></span><span></span><span></span>
+          </div>
+        </div>
+
+        <section class="reasoning-card">
+          <button class="reasoning-toggle" id="reasoningToggle" aria-expanded="true">
+            <span>Reasoning</span>
+            <span class="chevron-down"></span>
+          </button>
+          <ul id="reasoningList">
+            <li>CTA is kept high-contrast for faster ad recall.</li>
+            <li>Imagery prioritizes real estate context and amenities.</li>
+            <li>Typography follows Ekaanta’s clean, premium brand language.</li>
+          </ul>
+        </section>
+
+        <section class="prompt-card">
+          <label for="creativePrompt" id="promptLabel">Regenerate Creative</label>
+          <textarea id="creativePrompt" placeholder="Create a luxury real estate launch creative with modern architecture, elegant typography, and premium feel."></textarea>
+          <button class="primary-action generate-action" id="generateWithAi"><span class="wand"></span> Generate with AI</button>
+          <div class="ai-note">
+            <span class="spark-dot"></span>
+            <div>
+              <strong>AI-Powered Creation</strong>
+              <p>Our AI will generate custom templates based on your design style, preferences, and brand requirements.</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js?v=13"></script>
+  </body>
+</html>
